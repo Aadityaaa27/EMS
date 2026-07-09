@@ -4,7 +4,7 @@ A role-based employee management dashboard built with React and Vite. It include
 
 ## Live Demo
 
-Use the public demo account to test the project without backend access:
+Use the public demo account to test the project :
 
 - Demo email: `demo@ems.com`
 - Demo password: `demo123`
