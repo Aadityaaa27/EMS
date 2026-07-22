@@ -11,44 +11,23 @@ const CreateTask = () => {
     const [asignTo, setAsignTo] = useState('')
     const [category, setCategory] = useState('')
 
+    const [newTask, setNewTask] = useState({})
+
     const submitHandler = (e) => {
         e.preventDefault()
 
-        const createdTask = {
-            taskTitle,
-            taskDescription,
-            taskDate,
-            category,
-            active: false,
-            newTask: true,
-            failed: false,
-            completed: false
-        }
+        setNewTask({ taskTitle, taskDescription, taskDate, category, active: false, newTask: true, failed: false, completed: false })
 
-        const updatedUserData = userData.map((elem) => {
-            if (asignTo === elem.firstName) {
-                return {
-                    ...elem,
-                    tasks: [...elem.tasks, createdTask],
-                    taskCounts: {
-                        ...elem.taskCounts,
-                        newTask: elem.taskCounts.newTask + 1
-                    }
-                }
+        const data = userData
+
+        data.forEach(function (elem) {
+            if (asignTo == elem.firstName) {
+                elem.tasks.push(newTask)
+                elem.taskCounts.newTask = elem.taskCounts.newTask + 1
             }
-
-            return elem
         })
-
-        const matchedEmployee = updatedUserData.some((elem) => asignTo === elem.firstName)
-
-        if (!matchedEmployee) {
-            alert('Employee name not found. Use the exact first name from the list.')
-            return
-        }
-
-        setUserData(updatedUserData)
-        localStorage.setItem('employees', JSON.stringify(updatedUserData))
+        setUserData(data)
+        console.log(data);
 
         setTaskTitle('')
         setCategory('')

@@ -1,31 +1,21 @@
 # Employee Management System
 
-A role-based employee management dashboard built with React and Vite. It includes separate views for admin and employees, task assignment, task status updates, and a public demo login for reviewers.
-
-## Live Demo
-
-Use the public demo account to test the project :
-
-- Demo email: `demo@ems.com`
-- Demo password: `demo123`
-
-Admin access:
-
-- Admin email: `admin@example.com`
-- Admin password: `123`
-
-Employee access:
-
-- Employee email: `e@e.com`
-- Employee password: `123`
+A role-based employee management dashboard built with React and Vite. It includes separate views for admin and employees, task assignment, task status updates, and a built-in employee signup flow for reviewers.
 
 ## Features
 
-- Admin dashboard with task assignment
-- Employee dashboard with task actions
-- Role-based login flow
-- Public demo preview for sharing
-- Task counters and status updates
+- Admin dashboard for task assignment and tracking
+- Employee dashboard for task actions and progress updates
+- Tabbed login UI for admin and employee access
+- New employee account creation without backend support
+- Local persistence with `localStorage`
+- Cleaner responsive UI for desktop and mobile
+
+## Login Flow
+
+- Admin login: `admin@example.com` / `123`
+- Existing employee login: any seeded employee email with password `123`
+- New user flow: create a new employee account from the login screen, then sign in with the new details
 
 ## Local Setup
 
@@ -36,5 +26,6 @@ npm run dev
 
 ## Notes for Reviewers
 
-- Open the app and log in with the public demo account to explore the employee dashboard.
-- Admin can assign tasks to employees and task counts update in real time.
+- Use the employee signup option if you want to test the app with a fresh user.
+- Admin can assign tasks to employees and task counters update immediately.
+- The app stores user data locally, so changes persist while testing in the browser.

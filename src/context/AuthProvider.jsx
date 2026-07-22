@@ -13,12 +13,6 @@ const AuthProvider = ({ children }) => {
         const {employees} = getLocalStorage()
         setUserData(employees)
     }, [])
-
-    useEffect(() => {
-        if (userData) {
-            localStorage.setItem('employees', JSON.stringify(userData))
-        }
-    }, [userData])
     
     
 

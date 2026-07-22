@@ -1,6 +1,6 @@
 import React from 'react'
 
-const FailedTask = ({data, onReopen}) => {
+const FailedTask = () => {
   return (
     <div className='flex-shrink-0 h-full w-[300px] p-5 bg-yellow-400 rounded-xl'>
             <div className='flex justify-between items-center'>
@@ -12,7 +12,7 @@ const FailedTask = ({data, onReopen}) => {
                 {data.taskDescription}
             </p>
             <div className='mt-6'>
-                <button onClick={onReopen} className='w-full bg-red-500 rounded font-medium py-1 px-2 text-xs'>Reopen Task</button>
+                <button className='w-full bg-red-500 rounded font-medium py-1 px-2 text-xs'>Failed</button>
             </div>
         </div>
   )

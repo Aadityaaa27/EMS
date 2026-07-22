@@ -213,6 +213,7 @@ export const setLocalStorage = ()=>{
     if (!localStorage.getItem('employees')) {
         localStorage.setItem('employees', JSON.stringify(employees))
     }
+
     if (!localStorage.getItem('admin')) {
         localStorage.setItem('admin', JSON.stringify(admin))
     }
@@ -222,4 +223,14 @@ export const getLocalStorage = ()=>{
     const admin = JSON.parse(localStorage.getItem('admin'))
 
     return {employees,admin}
+}
+
+export const createEmployeeAccount = (employee) => {
+    const { employees } = getLocalStorage()
+    const existingEmployees = employees || []
+    const updatedEmployees = [...existingEmployees, employee]
+
+    localStorage.setItem('employees', JSON.stringify(updatedEmployees))
+
+    return updatedEmployees
 }
